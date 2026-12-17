@@ -21,7 +21,7 @@ As requisições incluem scripts de teste no Postman para verificar status HTTP,
 
 | Tecnologia | Versão | Uso no projeto |
 |---|---|---|
-| [Postman] | E`12.41.3` | Importar e executar a collection, configurar o environment e visualizar os testes. |
+| [Postman] | `12.41.3` | Importar e executar a collection, configurar o environment e visualizar os testes. |
 | [Postman Collection] | Schema `v2.1.0` | Define as requisições, corpos, scripts e testes automatizados. |
 | [JavaScript] | Sem versão ECMAScript explicitamente informada | Scripts de teste, validação de respostas e armazenamento de variáveis entre requisições. |
 | [Ajv] | Versão não fixada | Valida as respostas contra os schemas definidos nos scripts da collection. |
@@ -32,7 +32,6 @@ As requisições incluem scripts de teste no Postman para verificar status HTTP,
 ## Estrutura
 
 ```text
-.
 Plaid/
 ├── README.md
 ├── 01-Sandbox.postman_environment.json
