@@ -47,3 +47,11 @@ jobs:
         with:
           name: Reports
           path: newman
+
+      # Runs a set of commands using the runners shell
+      - name: Configurar fuso de São Paulo
+        run: |
+          sudo timedatectl set-timezone America/Sao_Paulo
+          date
+
+      
