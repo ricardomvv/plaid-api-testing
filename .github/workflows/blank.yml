@@ -52,7 +52,7 @@ jobs:
 
       # Runs a set of commands using the runners shell
       - name: Run Test
-        run: newman run "Plaid - Banking API.postman_collection.json" -e "01-Sandbox.postman_environment.json" -r cli,htmlextra --reporter-htmlextra-timezone "America/Sao_Paulo"
+        run: newman run "Plaid - Banking API.postman_collection.json" -e "01-Sandbox.postman_environment.json" -r cli,htmlextra --reporter-htmlextra-timezone "America/Sao_Paulo" --reporter-htmlextra-export "newman/report_$(date +'%Y-%m-%d_%H-%M-%S').html"
 
       # Runs a set of commands using the runners shell
       - name: Report
