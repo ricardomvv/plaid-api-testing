@@ -44,11 +44,11 @@ jobs:
 
       # Runs a set of commands using the runners shell
       - name: Run Test
-        run: newman run "Plaid - Banking API.postman_collection.json" -e "01-Sandbox.postman_environment.json" -r cli,htmlextra --reporter-htmlextra-timezone "America/Sao_Paulo" --reporter-htmlextra-export "newman/Plaid - Banking API_$(date +'%Y-%m-%d_%H-%M-%S').html"
+        run: newman run "Plaid - Banking API.postman_collection.json" -e "01-Sandbox.postman_environment.json" -r cli,htmlextra --reporter-htmlextra-timezone "America/Sao_Paulo" --reporter-htmlextra-export "newman/Plaid - Banking API-$(date +'%Y-%m-%d-%H-%M-%S-%3N-0').html"
 
       # Runs a set of commands using the runners shell
-      - name: Report Tests
+      - name: Reports
         uses: actions/upload-artifact@v6
         with:
-          name: Reports
+          name: Report Tests
           path: newman
