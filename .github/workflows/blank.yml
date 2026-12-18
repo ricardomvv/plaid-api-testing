@@ -26,6 +26,7 @@ jobs:
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v5
+      
 
       # Runs a single command using the runners shell
       - name: Create dir for report
@@ -41,6 +42,14 @@ jobs:
       # Runs a set of commands using the runners shell
       - name: Run Test
         run: newman run "Plaid - Banking API.postman_collection.json" -e "01-Sandbox.postman_environment.json" -r cli,htmlextra
+
+      # Runs a set of commands using the runners shell
+      - name: Time
+        uses: szenius/set-timezone@v2.0
+        with:
+          timezoneLinux: "America/Sao_Paulo"
+          timezoneMacos: "America/Sao_Paulo"
+          timezoneWindows: "E. South America Standard Time"
 
       # Runs a set of commands using the runners shell
       - name: Report
