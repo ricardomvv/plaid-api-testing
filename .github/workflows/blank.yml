@@ -27,14 +27,6 @@ jobs:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v5
 
-      #Set Timezone
-      - name: Timezone
-        uses: szenius/set-timezone@v2.0
-        with:
-          timezoneLinux: "America/Sao_Paulo"
-          timezoneMacos: "America/Sao_Paulo"
-          timezoneWindows: "E. South America Standard Time"
-
       # Confirme log runner
       - name: Check timezone
         run: date '+%Y-%m-%d %H:%M:%S %Z (%z)'
@@ -52,10 +44,10 @@ jobs:
 
       # Runs a set of commands using the runners shell
       - name: Run Test
-        run: newman run "Plaid - Banking API.postman_collection.json" -e "01-Sandbox.postman_environment.json" -r cli,htmlextra --reporter-htmlextra-timezone "America/Sao_Paulo" --reporter-htmlextra-export "newman/report_$(date +'%Y-%m-%d_%H-%M-%S').html"
+        run: newman run "Plaid - Banking API.postman_collection.json" -e "01-Sandbox.postman_environment.json" -r cli,htmlextra --reporter-htmlextra-timezone "America/Sao_Paulo" --reporter-htmlextra-export "newman/Plaid - Banking API_$(date +'%Y-%m-%d_%H-%M-%S').html"
 
       # Runs a set of commands using the runners shell
-      - name: Report
+      - name: Report Tests
         uses: actions/upload-artifact@v6
         with:
           name: Reports
